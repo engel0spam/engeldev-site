@@ -4,26 +4,223 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cube Timer – Two-hand speedcubing timer for iPad</title>
-<meta name="description" content="A two-hand speedcubing timer for iPad with inspection, competition-style averages, progress charts, family profiles and Game Center.">
+<meta name="description" content="Cube Timer turns your iPad into a two-hand speedcubing timer: rest both hands on the pads, lift to start, put them down to stop. Inspection, Ao5 and Ao12, progress charts, family profiles and Game Center.">
+<meta property="og:title" content="Cube Timer – Two-hand speedcubing timer for iPad">
+<meta property="og:description" content="Lift to start. Down to stop. Inspection, averages, progress charts and family profiles.">
+<meta property="og:image" content="https://engeldev.com/assets/cubetimer/armed-lift-to-start.jpg">
+<meta name="theme-color" content="#121417">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
+<script>(function () { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; })();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Cube Timer",
+  "operatingSystem": "iPadOS 17 or later",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "A two-hand speedcubing timer for iPad with inspection, competition-style averages, progress charts, family profiles and Game Center.",
+  "author": { "@type": "Person", "name": "Rudi Engel", "url": "https://engeldev.com/" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free 7-day trial, then a one-time in-app purchase" },
+  "image": "https://engeldev.com/assets/cubetimer/armed-lift-to-start.jpg"
+}
+</script>
 </head>
-<body>
-<main>
-<p class="small"><a href="../">Engel Dev</a></p>
-<h1>Cube Timer</h1>
-<p>A speedcubing timer built for iPad that works like a competition timer: rest both hands on the pads, lift to
-start, put them down to stop.</p>
-<ul>
-<li>Optional 15-second inspection with +2 and DNF penalties</li>
-<li>Ao5, Ao12 and mean of 3 that follow competition rules</li>
-<li>Progress charts by week, month and year</li>
-<li>Profiles for the whole family</li>
-<li>Game Center leaderboards and achievements</li>
-<li>No account, no ads, no tracking</li>
-</ul>
-<p>Free to try for 7 days, then a one-time purchase. Coming soon to the App Store for iPad.</p>
-<p><a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a></p>
-<p class="small">Cube Timer is not affiliated with or endorsed by the World Cube Association.</p>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Engel Dev</span></a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="support.html">Support</a>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="product-hero">
+    <div class="wrap product-hero-inner">
+      <div>
+        <div class="app-title">
+          <img class="icon" src="../assets/cubetimer-icon.png" alt="" width="72" height="72">
+          <div><p class="eyebrow">For iPad</p><h1>Cube Timer</h1></div>
+        </div>
+        <p class="product-tagline">Lift to start. <span class="accent">Down to stop.</span></p>
+        <p class="lede">Your iPad becomes a two-hand speedcubing timer that works like the one at a competition: rest both hands on the pads, lift to start, put them back down to stop.</p>
+        <div class="actions">
+          <span class="button primary is-static" aria-label="Coming soon to the App Store">Coming soon to the App Store</span>
+          <a class="button" href="#how">See how it works</a>
+        </div>
+        <p class="small">Free 7-day trial, then a one-time purchase. iPad with iPadOS 17 or later.</p>
+      </div>
+      <img class="shot" src="../assets/cubetimer/armed-lift-to-start.jpg" width="1400" height="1050"
+           alt="Cube Timer on iPad: both hand pads are green and the screen says Lift both hands to start">
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="band">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span class="step-n">1</span><h3>Hands on the pads</h3><p>Place both hands flat on the left and right pads. They turn red while you hold, then <strong>green</strong> when the timer is armed.</p></li>
+        <li><span class="step-n">2</span><h3>Lift to start</h3><p>Lift both hands and the timer starts the instant your second hand leaves the pad, measured from the touch itself.</p></li>
+        <li><span class="step-n">3</span><h3>Down to stop</h3><p>Put both hands back down to stop. Your time appears to the hundredth of a second, ready to mark OK, +2 or DNF.</p></li>
+      </ol>
+      <p class="muted small">A touch the iPad cancels, such as a system gesture, never starts a solve, and one hand alone never arms the timer.</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery-band" aria-label="Screenshots">
+    <div class="wrap">
+      <ul class="gallery">
+        <li><figure><img src="../assets/cubetimer/armed-lift-to-start.jpg" alt="Both pads green: armed and ready" loading="lazy" width="1400" height="1050"><figcaption>Armed and ready</figcaption></figure></li>
+        <li><figure><img src="../assets/cubetimer/timer-running.jpg" alt="Timer running at 11.56 seconds" loading="lazy" width="1400" height="1050"><figcaption>Timing to the hundredth</figcaption></figure></li>
+        <li><figure><img src="../assets/cubetimer/solve-result-penalties.jpg" alt="A 17.49 solve with OK, +2, DNF and Delete buttons" loading="lazy" width="1400" height="1050"><figcaption>Mark OK, +2 or DNF</figcaption></figure></li>
+        <li><figure><img src="../assets/cubetimer/progress-chart.jpg" alt="Progress chart of weekly mean and best single times" loading="lazy" width="1400" height="1050"><figcaption>See your progress</figcaption></figure></li>
+        <li><figure><img src="../assets/cubetimer/family-profiles.jpg" alt="Profiles for Alex, Sam and Jordan with avatars and stats" loading="lazy" width="1400" height="1050"><figcaption>A profile for everyone</figcaption></figure></li>
+        <li><figure><img src="../assets/cubetimer/how-to-time.jpg" alt="The main screen with step-by-step instructions" loading="lazy" width="1400" height="1050"><figcaption>Instructions on screen</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="band">
+    <div class="wrap">
+      <h2>Everything a speedcuber needs</h2>
+      <ul class="feature-grid">
+        <li class="card"><h3>Inspection with penalties</h3><p>Optional 15-second inspection with sounds at 8 and 12 seconds. Start after 15 seconds and it adds +2; after 17 seconds the solve is a DNF, just like at a competition.</p></li>
+        <li class="card"><h3>Averages that follow the rules</h3><p>Ao5 and Ao12 drop the best and worst times, a single DNF counts as the worst, two make a DNF average. Mean of 3, best single and best Ao5 are always shown.</p></li>
+        <li class="card"><h3>Fair, precise times</h3><p>Times come from the touch events themselves and are cut, never rounded up, to the hundredth of a second. Change a solve to +2 or DNF at any time.</p></li>
+        <li class="card"><h3>A scramble every solve</h3><p>A fresh 20-move practice scramble appears for each attempt, never turning the same face twice in a row.</p></li>
+        <li class="card"><h3>Choose your hold</h3><p>Pick how long to hold before the timer arms: none, 0.30 s, 0.55 s like a competition timer, or a full second.</p></li>
+        <li class="card"><h3>Your full history</h3><p>Every solve with its date and scramble. Change penalties, delete a solve, or clear a profile's history.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Progress -->
+  <section class="band split">
+    <div class="wrap split-inner">
+      <img class="shot" src="../assets/cubetimer/progress-chart.jpg" alt="Weekly progress chart and table" loading="lazy" width="1400" height="1050">
+      <div>
+        <p class="eyebrow">Progress</p>
+        <h2>Watch yourself get faster</h2>
+        <p>See your mean and best single week by week, month by month or year by year. Cube Timer tells you how this week compares with the last one, and with when you started.</p>
+        <ul class="checks">
+          <li>Charts of mean and best single</li>
+          <li>Table with solves, best, mean, best Ao5 and DNFs for every period</li>
+          <li>Weeks start on Monday</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band split reverse">
+    <div class="wrap split-inner">
+      <img class="shot" src="../assets/cubetimer/family-profiles.jpg" alt="Three family profiles with cube-pattern avatars" loading="lazy" width="1400" height="1050">
+      <div>
+        <p class="eyebrow">Profiles</p>
+        <h2>One iPad, the whole family</h2>
+        <p>Everyone gets their own profile with separate solves, averages and progress. Pick one of twelve cube-pattern avatars, or use a photo from your library or the camera.</p>
+        <ul class="checks">
+          <li>Switch profiles in one tap</li>
+          <li>Rename, change avatar or delete from Settings</li>
+          <li>Photos stay on your iPad</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game Center -->
+  <section class="band">
+    <div class="wrap gc">
+      <div>
+        <p class="eyebrow">Game Center</p>
+        <h2>Leaderboards, achievements and challenges</h2>
+        <p>Post your best single, best average of 5 and this week's best to Game Center, and challenge friends on the weekly leaderboard. Earn achievements from sub-60 all the way to sub-10, and for 100, 1,000 and 10,000 solves.</p>
+        <p class="small muted">You choose which profile sends results. A result is sent once its penalty is settled, so a +2 or DNF counts. Game Center is optional.</p>
+      </div>
+      <ul class="badges-row" aria-label="Example achievements">
+        <li><img src="../assets/cubetimer/badge-sub60.png" alt="Sub 60 achievement" width="120" height="120"></li>
+        <li><img src="../assets/cubetimer/badge-sub30.png" alt="Sub 30 achievement" width="120" height="120"></li>
+        <li><img src="../assets/cubetimer/badge-sub10.png" alt="Sub 10 achievement" width="120" height="120"></li>
+        <li><img src="../assets/cubetimer/badge-solves1000.png" alt="1,000 solves achievement" width="120" height="120"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Privacy & accessibility -->
+  <section class="band">
+    <div class="wrap">
+      <ul class="feature-grid three">
+        <li class="card"><h3>Private by design</h3><p>No account, no ads, no analytics, no tracking. Your solves stay on your iPad and in your normal backups. <a href="privacy.html">Privacy policy</a></p></li>
+        <li class="card"><h3>Made for iPad</h3><p>Big pads for flat hands, full screen with no status bar, and the screen stays in landscape once you've turned it.</p></li>
+        <li class="card"><h3>Accessible</h3><p>VoiceOver labels on the pads and buttons, selected penalties announced, and pads you can still use with VoiceOver on.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="band">
+    <div class="wrap pricing">
+      <h2>Simple pricing</h2>
+      <div class="price-cards">
+        <div class="card price">
+          <h3>Free trial</h3>
+          <p class="price-big">7 days</p>
+          <p>Every feature, free. No subscription and nothing to cancel.</p>
+        </div>
+        <div class="card price featured-price">
+          <h3>Full version</h3>
+          <p class="price-big">$1.99 <span class="small muted">one time</span></p>
+          <p>Keep timing for good. Shared with your Family Sharing group, and restorable on a new iPad.</p>
+        </div>
+      </div>
+      <p class="small muted">US price shown; the App Store shows the price in your currency. After the trial, your solves, Progress and profiles always stay viewable.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="band">
+    <div class="wrap faq">
+      <h2>Questions</h2>
+      <details><summary>Which devices does it run on?</summary><p>Any iPad with iPadOS 17 or later. It's made for iPad's large screen, so there's no iPhone or Mac version.</p></details>
+      <details><summary>Do I need an internet connection?</summary><p>No. Timing, statistics and history all work offline. The internet is only used by Apple for the purchase and by Game Center if you use it.</p></details>
+      <details><summary>Can I turn inspection off?</summary><p>Yes, in Menu → Settings. With inspection off, the timer arms as soon as you rest both hands on the pads.</p></details>
+      <details><summary>How do the averages work?</summary><p>Ao5 and Ao12 drop the best and worst times and average the rest; one DNF counts as the worst time, two make the average a DNF. Mean of 3 uses all three solves, so any DNF makes it a DNF.</p></details>
+      <details><summary>Are the scrambles official competition scrambles?</summary><p>They're 20-move practice scrambles generated on your iPad. Official competitions use random-state scrambles, which are different.</p></details>
+      <details><summary>Can my family share one purchase?</summary><p>Yes. The full version is shared with your Family Sharing group. They download Cube Timer and it unlocks; if not, they tap Restore purchases once.</p></details>
+      <details><summary>Will I lose my solves?</summary><p>Solves are stored on your iPad and included in its normal backups. Deleting the app deletes them.</p></details>
+      <p>More help on the <a href="support.html">support page</a>, or email <a href="mailto:support@engeldev.com">support@engeldev.com</a>.</p>
+    </div>
+  </section>
 </main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Engel Dev</span></a>
+      <p class="small">Small, focused apps.</p>
+    </div>
+    <div>
+      <h3>Cube Timer</h3>
+      <ul><li><a href="./">Overview</a></li><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul><li><a href="mailto:support@engeldev.com">support@engeldev.com</a></li><li><a href="../">All apps</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap"><p class="small legal">© 2026 Rudi Engel. iPad is a trademark of Apple Inc. Cube Timer is not affiliated with or endorsed by the World Cube Association.</p></div>
+</footer>
+<script src="../theme.js"></script>
 </body>
 </html>

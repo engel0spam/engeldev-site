@@ -16,7 +16,7 @@ window.ENGELDEV_APPS = [
       "Inspection with +2 and DNF, Ao5 and Ao12 that follow competition rules, progress charts, " +
       "family profiles and Game Center.",
     icon: "assets/cubetimer-icon.png",
-    screenshot: "assets/cubetimer-armed.jpg",
+    screenshot: "assets/cubetimer/armed-lift-to-start.jpg",
     screenshotAlt: "Cube Timer on iPad with both hand pads green and the message Lift both hands to start",
     status: "coming-soon",
     statusNote: "Coming soon to the App Store",
