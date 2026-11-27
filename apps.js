@@ -10,7 +10,7 @@ window.ENGELDEV_APPS = [
   {
     id: "cubetimer",
     name: "Cube Timer",
-    tagline: "A two-hand speedcubing timer for iPad. Lift to start, put your hands down to stop.",
+    tagline: "A two-hand speedcubing timer for iPad, with iPhone coming soon. Lift to start, put your hands down to stop.",
     description:
       "Works like a competition timer: rest both hands on the pads, lift to start, put them down to stop. " +
       "Inspection with +2 and DNF, Ao5 and Ao12 that follow competition rules, progress charts, " +
@@ -20,7 +20,7 @@ window.ENGELDEV_APPS = [
     screenshotAlt: "Cube Timer on iPad with both hand pads green and the message Lift both hands to start",
     status: "coming-soon",
     statusNote: "Coming soon to the App Store",
-    platforms: ["iPad"],
+    platforms: ["iPad", "iPhone"],
     categories: ["Games & Puzzles", "Sports & Timing"],
     pricing: "Free 7-day trial, then one-time purchase",
     highlights: ["Two-hand pads", "Competition inspection", "Ao5 · Ao12", "Progress charts", "Family profiles", "Compete with friends"],
