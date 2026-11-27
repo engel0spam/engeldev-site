@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Engel Dev">
+  <rect width="64" height="64" rx="14" fill="#121417"/>
+  <g fill="#12B755"><rect x="10" y="10" width="13" height="13" rx="3"/><rect x="25.5" y="10" width="13" height="13" rx="3"/><rect x="41" y="10" width="13" height="13" rx="3"/></g>
+  <text x="32" y="50" text-anchor="middle" font-family="-apple-system, Helvetica, Arial, sans-serif" font-weight="800" font-size="22" fill="#fff">ED</text>
+</svg>
