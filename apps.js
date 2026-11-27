@@ -14,7 +14,7 @@ window.ENGELDEV_APPS = [
     description:
       "Works like a competition timer: rest both hands on the pads, lift to start, put them down to stop. " +
       "Inspection with +2 and DNF, Ao5 and Ao12 that follow competition rules, progress charts, " +
-      "family profiles and Game Center.",
+      "family profiles, and Game Center leaderboards and challenges to compete with friends and family.",
     icon: "assets/cubetimer-icon.png",
     screenshot: "assets/cubetimer/armed-lift-to-start.jpg",
     screenshotAlt: "Cube Timer on iPad with both hand pads green and the message Lift both hands to start",
@@ -23,7 +23,7 @@ window.ENGELDEV_APPS = [
     platforms: ["iPad"],
     categories: ["Games & Puzzles", "Sports & Timing"],
     pricing: "Free 7-day trial, then one-time purchase",
-    highlights: ["Two-hand pads", "Competition inspection", "Ao5 · Ao12", "Progress charts", "Family profiles", "Game Center"],
+    highlights: ["Two-hand pads", "Competition inspection", "Ao5 · Ao12", "Progress charts", "Family profiles", "Compete with friends"],
     links: {
       page: "cubetimer/",
       support: "cubetimer/support.html",

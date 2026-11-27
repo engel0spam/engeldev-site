@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cube Timer – Two-hand speedcubing timer for iPad</title>
-<meta name="description" content="Cube Timer turns your iPad into a two-hand speedcubing timer: rest both hands on the pads, lift to start, put them down to stop. Inspection, Ao5 and Ao12, progress charts, family profiles and Game Center.">
+<meta name="description" content="Cube Timer turns your iPad into a two-hand speedcubing timer: rest both hands on the pads, lift to start, put them down to stop. Inspection, Ao5 and Ao12, progress charts, family profiles and Game Center leaderboards and challenges for competing with friends and family.">
 <meta property="og:title" content="Cube Timer – Two-hand speedcubing timer for iPad">
 <meta property="og:description" content="Lift to start. Down to stop. Inspection, averages, progress charts and family profiles.">
 <meta property="og:image" content="https://engeldev.com/assets/cubetimer/armed-lift-to-start.jpg">
@@ -34,6 +34,7 @@
     <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Engel Dev</span></a>
     <nav aria-label="Main">
       <a href="#features">Features</a>
+      <a href="#compete">Compete</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a href="support.html">Support</a>
@@ -57,7 +58,7 @@
           <span class="button primary is-static" aria-label="Coming soon to the App Store">Coming soon to the App Store</span>
           <a class="button" href="#how">See how it works</a>
         </div>
-        <p class="small">Free 7-day trial, then a one-time purchase. iPad with iPadOS 17 or later.</p>
+        <p class="small">Compete with friends and family on Game Center. Free 7-day trial, then a one-time purchase. iPad with iPadOS 17 or later.</p>
       </div>
       <img class="shot" src="../assets/cubetimer/armed-lift-to-start.jpg" width="1400" height="1050"
            alt="Cube Timer on iPad: both hand pads are green and the screen says Lift both hands to start">
@@ -100,7 +101,7 @@
         <li class="card"><h3>Averages that follow the rules</h3><p>Ao5 and Ao12 drop the best and worst times, a single DNF counts as the worst, two make a DNF average. Mean of 3, best single and best Ao5 are always shown.</p></li>
         <li class="card"><h3>Fair, precise times</h3><p>Times come from the touch events themselves and are cut, never rounded up, to the hundredth of a second. Change a solve to +2 or DNF at any time.</p></li>
         <li class="card"><h3>A scramble every solve</h3><p>A fresh 20-move practice scramble appears for each attempt, never turning the same face twice in a row.</p></li>
-        <li class="card"><h3>Choose your hold</h3><p>Pick how long to hold before the timer arms: none, 0.30 s, 0.55 s like a competition timer, or a full second.</p></li>
+        <li class="card"><h3>Compete on Game Center</h3><p>Leaderboards for best single, best Ao5 and the week's best. See where you rank among friends and family, and send challenges. <a href="#compete">More</a></p></li>
         <li class="card"><h3>Your full history</h3><p>Every solve with its date and scramble. Change penalties, delete a solve, or clear a profile's history.</p></li>
       </ul>
     </div>
@@ -140,13 +141,23 @@
   </section>
 
   <!-- Game Center -->
-  <section class="band">
+  <section id="compete" class="band">
     <div class="wrap gc">
       <div>
         <p class="eyebrow">Game Center</p>
-        <h2>Leaderboards, achievements and challenges</h2>
-        <p>Post your best single, best average of 5 and this week's best to Game Center, and challenge friends on the weekly leaderboard. Earn achievements from sub-60 all the way to sub-10, and for 100, 1,000 and 10,000 solves.</p>
-        <p class="small muted">You choose which profile sends results. A result is sent once its penalty is settled, so a +2 or DNF counts. Game Center is optional.</p>
+        <h2>Compete with friends and family</h2>
+        <p>Cube Timer posts your times to Game Center, so you can see how you stack up against your friends, your family
+        and cubers everywhere, and challenge them to beat you.</p>
+        <ul class="checks">
+          <li><strong>Leaderboards:</strong> best single, best average of 5, and a weekly best single that starts fresh every week.</li>
+          <li><strong>Friends and family:</strong> switch any leaderboard to Friends to see just the people you know.</li>
+          <li><strong>Challenges:</strong> challenge friends to beat your time on the weekly leaderboard from the Games app or Game Center.</li>
+          <li><strong>Add friends</strong> right from Cube Timer: Menu → Profiles → "Leaderboards, friends and challenges".</li>
+          <li><strong>Achievements</strong> from sub-60 all the way to sub-10, and for 100, 1,000 and 10,000 solves.</li>
+        </ul>
+        <p class="small muted">Game Center uses the Apple Account signed in on each iPad, so each family member competes from
+        their own account. On a shared iPad you choose which profile sends results. A time is sent once its penalty is settled,
+        so a +2 or DNF counts. Game Center is optional.</p>
       </div>
       <ul class="badges-row" aria-label="Example achievements">
         <li><img src="../assets/cubetimer/badge-sub60.png" alt="Sub 60 achievement" width="120" height="120"></li>
@@ -197,6 +208,8 @@
       <details><summary>Can I turn inspection off?</summary><p>Yes, in Menu → Settings. With inspection off, the timer arms as soon as you rest both hands on the pads.</p></details>
       <details><summary>How do the averages work?</summary><p>Ao5 and Ao12 drop the best and worst times and average the rest; one DNF counts as the worst time, two make the average a DNF. Mean of 3 uses all three solves, so any DNF makes it a DNF.</p></details>
       <details><summary>Are the scrambles official competition scrambles?</summary><p>They're 20-move practice scrambles generated on your iPad. Official competitions use random-state scrambles, which are different.</p></details>
+      <details><summary>How do I compete with friends and family?</summary><p>Sign in to Game Center on your iPad (Settings → Game Center). Your best times post to the Cube Timer leaderboards; switch a leaderboard to Friends to compare with people you know, and challenge them to beat your time on the weekly leaderboard. Family members each use their own Apple Account on their own iPad, or on a shared iPad you pick which profile sends results. Add friends from Menu → Profiles → "Leaderboards, friends and challenges".</p></details>
+      <details><summary>How long do I hold before the timer arms?</summary><p>0.55 seconds by default, like a competition timer. Choose none, 0.30 s or a full second in Menu → Settings.</p></details>
       <details><summary>Can my family share one purchase?</summary><p>Yes. The full version is shared with your Family Sharing group. They download Cube Timer and it unlocks; if not, they tap Restore purchases once.</p></details>
       <details><summary>Will I lose my solves?</summary><p>Solves are stored on your iPad and included in its normal backups. Deleting the app deletes them.</p></details>
       <p>More help on the <a href="support.html">support page</a>, or email <a href="mailto:support@engeldev.com">support@engeldev.com</a>.</p>
