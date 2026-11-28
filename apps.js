@@ -51,6 +51,7 @@ window.ENGELDEV_APPS = [
     highlights: ["Daily tasks", "Streak multipliers", "Points to allowance", "Family activities", "Leaderboard", "Monthly progress"],
     links: {
       web: "https://groupquest.app/",
+      page: "groupquest/",
     },
     featured: false,
     added: "2026-11-01",

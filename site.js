@@ -102,7 +102,7 @@
   function card(app) {
     var link = primaryLink(app), l = app.links || {};
     var more = el("p", { class: "card-links small" },
-      l.page && link && link.href !== l.page ? linkEl({ href: l.page, text: "Details" }) : null,
+      l.page && link && link.href !== l.page ? linkEl({ href: l.page, text: "Learn more" }) : null,
       l.support ? linkEl({ href: l.support, text: "Support" }) : null,
       l.privacy ? linkEl({ href: l.privacy, text: "Privacy" }) : null);
     return el("li", { class: "card" },
