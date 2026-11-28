@@ -36,17 +36,19 @@ window.ENGELDEV_APPS = [
   {
     id: "groupquest",
     name: "Group Quest",
-    tagline: "A gamified daily habit tracker for families, with streaks, points and rewards.",
+    tagline: "Turn daily tasks into an adventure for the whole family. On the web today, iPhone and iPad coming soon.",
     description:
-      "Turn daily habits into a family game. Track habits together, build streaks, earn points and " +
-      "unlock rewards. Use it today in any browser; a native iPhone and iPad app is on the way.",
+      "Set daily tasks, and kids earn points, build streaks with multipliers and turn points into allowance " +
+      "money. Siblings compete on the leaderboard, families vote on activities to unlock together, and " +
+      "monthly calendars show every task, streak and milestone. Use it today in any browser; a native " +
+      "iPhone and iPad app is coming soon.",
     icon: "assets/groupquest-icon.png",
     status: "available",
-    statusNote: "Available now on the web · iOS app coming",
+    statusNote: "Available now on the web · iPhone and iPad coming soon",
     platforms: ["Web"],
     categories: ["Family", "Productivity"],
-    pricing: "Web app",
-    highlights: ["Habit tracking", "Streaks", "Points & rewards", "For families"],
+    pricing: "Free 14-day trial, then $14.99 lifetime access",
+    highlights: ["Daily tasks", "Streak multipliers", "Points to allowance", "Family activities", "Leaderboard", "Monthly progress"],
     links: {
       web: "https://groupquest.app/",
     },
@@ -59,7 +61,7 @@ window.ENGELDEV_APPS = [
 window.ENGELDEV_UPCOMING = [
   {
     name: "Group Quest for iPhone & iPad",
-    note: "The family habit tracker as a native app, with widgets and notifications.",
+    note: "Coming soon: the family habit tracker as a native app, with the same family account and daily reminders.",
   },
   {
     name: "Your idea here",
