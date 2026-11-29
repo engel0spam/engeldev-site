@@ -50,7 +50,8 @@ main h3 { font-size: 18px; margin-bottom: 4px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 19px; }
 .brand img { border-radius: 8px; }
 nav { display: flex; align-items: center; gap: 22px; }
-nav a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
+nav a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.brand span { white-space: nowrap; }
 nav a:hover { color: var(--accent); }
 .theme-toggle { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); border-radius: 999px;
                 width: 36px; height: 36px; font-size: 18px; cursor: pointer; }
@@ -75,7 +76,6 @@ nav a:hover { color: var(--accent); }
 .spotlight-text h2 { font-size: 34px; margin: 0; }
 .spotlight-card > * { min-width: 0; }                /* let the screenshot shrink on narrow screens */
 .shot { width: 100%; border-radius: 14px; border: 6px solid #23272E; box-shadow: var(--shadow); }
-.hero-icon { display: block; width: min(360px, 100%); height: auto; margin: 0 auto; border-radius: 22.37%; box-shadow: var(--shadow); }
 .app-title { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
 .app-title h3 { margin: 0; font-size: 20px; }
 .app-title p { margin: 0; }
@@ -113,7 +113,7 @@ nav a:hover { color: var(--accent); }
 .card .tagline { margin: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font-size: 13px; color: var(--muted); background: var(--surface-2); padding: 2px 8px; border-radius: 6px; }
-.card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.card-foot { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }  /* same layout on every card: button, then links */
 .card-links { display: flex; gap: 12px; margin: 0; }
 .empty { color: var(--muted); padding: 24px; }
 .upcoming-card { border-style: dashed; box-shadow: none; }
@@ -206,6 +206,9 @@ body { overflow-wrap: anywhere; }
   .steps, .feature-grid { grid-template-columns: 1fr; }
   .price-cards { grid-template-columns: 1fr; }
   nav a:nth-child(3) { display: none; }
+}
+@media (max-width: 560px) {
+  nav a[href^="#"] { display: none; }
 }
 @media (min-width: 821px) and (max-width: 1040px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
 .contact-card { margin: 8px 0 24px; }

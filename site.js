@@ -100,9 +100,11 @@
   }
 
   function card(app) {
-    var link = primaryLink(app), l = app.links || {};
+    var l = app.links || {};
+    var link = l.page ? { href: l.page, text: "Learn more" } : primaryLink(app);
     var more = el("p", { class: "card-links small" },
-      l.page && link && link.href !== l.page ? linkEl({ href: l.page, text: "Learn more" }) : null,
+      l.appStore ? linkEl({ href: l.appStore, text: "App Store", external: true }) : null,
+      l.web ? linkEl({ href: l.web, text: "Open app", external: true }) : null,
       l.support ? linkEl({ href: l.support, text: "Support" }) : null,
       l.privacy ? linkEl({ href: l.privacy, text: "Privacy" }) : null);
     return el("li", { class: "card" },

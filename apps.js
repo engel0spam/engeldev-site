@@ -43,6 +43,8 @@ window.ENGELDEV_APPS = [
       "monthly calendars show every task, streak and milestone. Use it today in any browser; a native " +
       "iPhone and iPad app is coming soon.",
     icon: "assets/groupquest-icon.png",
+    screenshot: "assets/groupquest/todays-tasks.jpg",
+    screenshotAlt: "Group Quest on a phone: today's tasks with points, a 29-day streak and a 1.5x multiplier",
     status: "available",
     statusNote: "Available now on the web · iPhone and iPad coming soon",
     platforms: ["Web"],
@@ -52,6 +54,8 @@ window.ENGELDEV_APPS = [
     links: {
       web: "https://groupquest.app/",
       page: "groupquest/",
+      support: "groupquest/support.html",
+      privacy: "groupquest/privacy.html",
     },
     featured: false,
     added: "2026-11-01",
