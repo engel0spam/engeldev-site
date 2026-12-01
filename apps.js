@@ -27,6 +27,7 @@ window.ENGELDEV_APPS = [
     links: {
       page: "cubetimer/",
       support: "cubetimer/support.html",
+      changelog: "cubetimer/changelog.html",
       privacy: "cubetimer/privacy.html",
       // appStore: "https://apps.apple.com/app/id6839761557",   ← uncomment when it's live
     },
@@ -55,6 +56,7 @@ window.ENGELDEV_APPS = [
       web: "https://groupquest.app/",
       page: "groupquest/",
       support: "groupquest/support.html",
+      changelog: "groupquest/changelog.html",
       privacy: "groupquest/privacy.html",
     },
     featured: false,

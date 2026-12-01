@@ -105,6 +105,7 @@
     var more = el("p", { class: "card-links small" },
       l.appStore ? linkEl({ href: l.appStore, text: "App Store", external: true }) : null,
       l.web ? linkEl({ href: l.web, text: "Open app", external: true }) : null,
+      l.changelog ? linkEl({ href: l.changelog, text: "What's new" }) : null,
       l.support ? linkEl({ href: l.support, text: "Support" }) : null,
       l.privacy ? linkEl({ href: l.privacy, text: "Privacy" }) : null);
     return el("li", { class: "card" },

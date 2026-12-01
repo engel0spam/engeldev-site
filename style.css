@@ -114,7 +114,8 @@ nav a:hover { color: var(--accent); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font-size: 13px; color: var(--muted); background: var(--surface-2); padding: 2px 8px; border-radius: 6px; }
 .card-foot { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }  /* same layout on every card: button, then links */
-.card-links { display: flex; gap: 12px; margin: 0; }
+.card-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; }
+.card-links a { white-space: nowrap; }
 .empty { color: var(--muted); padding: 24px; }
 .upcoming-card { border-style: dashed; box-shadow: none; }
 .upcoming-card h3 { margin: 0; font-size: 18px; }
