@@ -1,4 +1,6 @@
 /* Engel Dev: one stylesheet for the home page and the per-app pages (design "Concept B · Periwinkle").
+   Pages link it as style.css?v=YYYYMMDD. Change that number in every page whenever this file (or a script)
+   changes, so browsers never mix a new page with an old cached stylesheet.
    Light and dark follow the system unless the visitor picks one with the ◐ button (stored as data-theme on <html>). */
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
