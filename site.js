@@ -1,10 +1,9 @@
-// Builds the spotlight, the app directory (search, category chips, sort), "Coming next" and the footer
-// from apps.js. Plain JavaScript, no libraries, no tracking.
+// Builds the app cards, "Coming next" and the footer app links from apps.js.
+// Plain JavaScript, no libraries, no tracking.
 (function () {
   "use strict";
   var apps = window.ENGELDEV_APPS || [];
   var upcoming = window.ENGELDEV_UPCOMING || [];
-  var state = { q: "", category: "All", sort: "featured" };
 
   // Small DOM helper: el("a", { href: "x", class: "y" }, child, "text", …)
   function el(tag, attrs) {
@@ -21,16 +20,6 @@
       node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
     }
     return node;
-  }
-
-  var statusLabel = { available: "Available", beta: "Beta", "coming-soon": "Coming soon" };
-
-  function primaryLink(app) {
-    var l = app.links || {};
-    if (l.appStore) return { href: l.appStore, text: "View on the App Store", external: true };
-    if (l.web) return { href: l.web, text: "Open " + app.name, external: true };
-    if (l.page) return { href: l.page, text: "Learn more" };
-    return null;
   }
 
   function linkEl(link, cls) {
@@ -52,133 +41,65 @@
     return b;
   }
 
-  function badges(app) {
-    var row = el("div", { class: "badges" });
-    row.appendChild(el("span", { class: "badge status-" + app.status, text: statusLabel[app.status] || app.status }));
-    (app.platforms || []).forEach(function (p) { row.appendChild(el("span", { class: "badge", text: p })); });
-    return row;
+  // Available apps first, then featured ones, then the rest in list order.
+  function ordered() {
+    var rank = function (a) { return (a.status === "available" ? 0 : 2) + (a.featured ? 0 : 1); };
+    return apps.map(function (a, i) { return { a: a, i: i }; })
+      .sort(function (x, y) { return rank(x.a) - rank(y.a) || x.i - y.i; })
+      .map(function (x) { return x.a; });
   }
 
-  // ---- Spotlight: the first featured app, with its screenshot.
-  function renderSpotlight() {
-    var app = apps.filter(function (a) { return a.featured; })[0];
-    var host = document.getElementById("spotlight");
-    if (!app) { host.parentNode.hidden = true; return; }
-    var link = primaryLink(app);
-    var text = el("div", { class: "spotlight-text" },
-      el("p", { class: "eyebrow", text: "Featured" }),
-      el("div", { class: "app-title" },
-        el("img", { src: app.icon, alt: "", width: 64, height: 64, class: "icon icon-lg" }),
-        el("h2", { id: "spotlight-title", text: app.name })),
-      el("p", { class: "lede", text: app.description }),
-      badges(app),
-      el("ul", { class: "highlights" }, ...(app.highlights || []).map(function (h) { return el("li", { text: h }); })),
-      el("p", { class: "small", text: [app.pricing, app.statusNote].filter(Boolean).join(" · ") }),
-      el("div", { class: "actions" }, link ? linkEl(link, "button primary") : null,
-        app.links && app.links.support ? linkEl({ href: app.links.support, text: "Support" }, "button") : null,
-        shareButton(app, "button")));
-    host.appendChild(el("div", { class: "spotlight-card" }, text,
-      app.screenshot ? el("img", { class: "shot", src: app.screenshot, alt: app.screenshotAlt || "", loading: "lazy" }) : null));
-  }
-
-  // ---- Directory
-  function categories() {
-    var seen = ["All"];
-    apps.forEach(function (a) { (a.categories || []).forEach(function (c) { if (seen.indexOf(c) < 0) seen.push(c); }); });
-    return seen;
-  }
-
-  function renderChips() {
-    var host = document.getElementById("chips");
-    host.textContent = "";
-    categories().forEach(function (c) {
-      var b = el("button", { type: "button", class: "chip", "aria-pressed": String(state.category === c), text: c });
-      b.addEventListener("click", function () { state.category = c; renderChips(); renderGrid(); });
-      host.appendChild(b);
-    });
-  }
-
-  function matches(app) {
-    if (state.category !== "All" && (app.categories || []).indexOf(state.category) < 0) return false;
-    if (!state.q) return true;
-    var hay = [app.name, app.tagline, app.description, (app.categories || []).join(" "),
-               (app.platforms || []).join(" "), (app.highlights || []).join(" ")].join(" ").toLowerCase();
-    return state.q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
-  }
-
-  function sorted(list) {
-    var copy = list.slice();
-    if (state.sort === "name") copy.sort(function (a, b) { return a.name.localeCompare(b.name); });
-    else if (state.sort === "newest") copy.sort(function (a, b) { return (b.added || "").localeCompare(a.added || ""); });
-    else copy.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); });
-    return copy;
-  }
-
-  function card(app) {
+  // ---- One large card per app, alternating sides
+  function appCard(app, index) {
     var l = app.links || {};
-    var link = l.page ? { href: l.page, text: "Learn more" } : primaryLink(app);
-    var more = el("p", { class: "card-links small" },
-      l.appStore ? linkEl({ href: l.appStore, text: "App Store", external: true }) : null,
-      l.web ? linkEl({ href: l.web, text: "Open app", external: true }) : null,
-      l.changelog ? linkEl({ href: l.changelog, text: "What's new" }) : null,
-      l.support ? linkEl({ href: l.support, text: "Support" }) : null,
-      l.privacy ? linkEl({ href: l.privacy, text: "Privacy" }) : null);
-    return el("li", { class: "card" },
-      el("div", { class: "app-title" },
-        el("img", { src: app.icon, alt: "", width: 48, height: 48, class: "icon", loading: "lazy" }),
-        el("div", {}, el("h3", { text: app.name }), el("p", { class: "small muted", text: app.pricing }))),
-      el("p", { class: "tagline", text: app.tagline }),
-      badges(app),
-      el("div", { class: "tags" }, ...(app.categories || []).map(function (c) { return el("span", { class: "tag", text: c }); })),
-      el("div", { class: "card-foot" },
-        el("div", { class: "card-actions" }, link ? linkEl(link, "button small-button") : null, shareButton(app, "button small-button")),
-        more));
+    var shots = app.screenshots || (app.screenshot ? [app.screenshot] : []);
+    var buttons = el("div", { class: "card-actions" },
+      l.appStore ? linkEl({ href: l.appStore, text: "App Store", external: true }, "button primary small-button") : null,
+      !l.appStore && l.web ? linkEl({ href: l.web, text: "Open " + app.name, external: true }, "button primary small-button") : null,
+      l.page ? linkEl({ href: l.page, text: "Learn more" }, "button small-button") : null,
+      shareButton(app, "button small-button"));
+    var text = el("div", { class: "app-text" },
+      el("div", { class: "app-meta" },
+        el("img", { class: "icon", src: app.icon, alt: "", width: 62, height: 62, loading: "lazy" }),
+        el("div", {}, el("p", { class: "eyebrow", text: app.eyebrow || (app.categories || [""])[0] }),
+          el("small", { text: (app.platforms || []).join(" · ") }))),
+      app.status !== "available" ? el("span", { class: "status-pill", text: app.statusNote || "Coming soon" }) : null,
+      el("h2", { text: app.headline || app.name }),
+      el("p", { text: app.description }),
+      el("ul", { class: "highlights" }, ...(app.highlights || []).slice(0, 5).map(function (h) { return el("li", { text: h }); })),
+      buttons,
+      app.priceNote || app.pricing ? el("p", { class: "price-note small", text: app.priceNote || app.pricing }) : null);
+    var pics = el("div", { class: "app-shots" + (app.shotKind === "tablet" ? " tablet" : ""), "aria-hidden": "true" },
+      ...shots.slice(0, 2).map(function (src) { return el("img", { src: src, alt: "", loading: "lazy" }); }));
+    return el("article", { class: "app-card" + (index % 2 ? " reverse" : ""), "aria-label": app.name }, text, pics);
   }
 
-  function renderGrid() {
-    var list = sorted(apps.filter(matches));
-    var grid = document.getElementById("grid");
-    grid.textContent = "";
-    list.forEach(function (a) { grid.appendChild(card(a)); });
-    document.getElementById("results").textContent =
-      list.length === apps.length ? "" : list.length + (list.length === 1 ? " app" : " apps") + " found";
-    if (!list.length) grid.appendChild(el("li", { class: "empty", text: "No apps match yet. Try another word or category." }));
+  function renderApps() {
+    var host = document.getElementById("app-list");
+    ordered().forEach(function (app, i) { host.appendChild(appCard(app, i)); });
   }
 
-  // ---- Coming next and footer
   function renderUpcoming() {
     var host = document.getElementById("upcoming");
     upcoming.forEach(function (u) {
-      host.appendChild(el("li", { class: "card upcoming-card" }, el("h3", { text: u.name }), el("p", { class: "muted", text: u.note })));
+      host.appendChild(el("li", {}, el("h3", { text: u.name }), el("p", { text: u.note })));
     });
-    if (!upcoming.length) host.parentNode.parentNode.hidden = true;
+    if (!upcoming.length) host.hidden = true;
   }
 
   function renderFooter() {
     var host = document.getElementById("footer-apps");
     host.appendChild(el("h3", { text: "Apps" }));
     var ul = el("ul");
-    apps.forEach(function (a) {
-      var link = primaryLink(a);
-      if (link) ul.appendChild(el("li", {}, linkEl({ href: (a.links || {}).page || link.href, text: a.name, external: !(a.links || {}).page && link.external })));
+    ordered().forEach(function (a) {
+      var l = a.links || {};
+      var href = l.page || l.appStore || l.web;
+      if (href) ul.appendChild(el("li", {}, linkEl({ href: href, text: a.name, external: !l.page })));
     });
     host.appendChild(ul);
-    var platforms = {};
-    apps.forEach(function (a) { (a.platforms || []).forEach(function (p) { platforms[p] = true; }); });
-    document.getElementById("stat-apps").textContent = apps.length;
-    document.getElementById("stat-platforms").textContent = Object.keys(platforms).length;
   }
 
-  // ---- Wiring
-  document.getElementById("q").addEventListener("input", function (e) {
-    state.q = e.target.value.trim().toLowerCase();
-    renderGrid();
-  });
-  document.getElementById("sort").addEventListener("change", function (e) { state.sort = e.target.value; renderGrid(); });
-
-  renderSpotlight();
-  renderChips();
-  renderGrid();
+  renderApps();
   renderUpcoming();
   renderFooter();
 })();

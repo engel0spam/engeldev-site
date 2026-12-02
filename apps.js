@@ -4,7 +4,11 @@
 // platforms:  any of "iPad", "iPhone", "Web", "Mac"
 // categories: shown as filter chips; reuse existing names where you can
 // links:      appStore / web / page / support / privacy; leave out what doesn't exist yet
-// featured:   true puts the app in the spotlight at the top (the first featured app wins)
+// featured:   used to break ties in the order (available apps come first, then featured ones)
+// eyebrow, headline: the small label and big title on the app's card on the home page
+// screenshots: one or two images for that card; shotKind "tablet" shows a single wide iPad screenshot
+// priceNote:  the line under the card's buttons. Say "No subscription" here for apps that have none:
+//             the rest of the site deliberately doesn't promise that, so future apps can have one.
 //
 // Every app gets a Share button (share.js). It shares links.page, or else appStore or web.
 
@@ -17,6 +21,11 @@ window.ENGELDEV_APPS = [
       "Works like a competition timer: rest both hands on the pads, lift to start, put them down to stop. " +
       "Inspection with +2 and DNF, Ao5 and Ao12 that follow competition rules, progress charts, " +
       "family profiles, and Game Center leaderboards and challenges to compete with friends and family.",
+    eyebrow: "Speedcubing",
+    headline: "A two-hand timer that works like the real one",
+    screenshots: ["assets/cubetimer/progress-chart.jpg"],
+    shotKind: "tablet",
+    priceNote: "Free 7-day trial, then a one-time purchase. No subscription.",
     icon: "assets/cubetimer-icon.png",
     screenshot: "assets/cubetimer/armed-lift-to-start.jpg",
     screenshotAlt: "Cube Timer on iPad with both hand pads green and the message Lift both hands to start",
@@ -25,7 +34,7 @@ window.ENGELDEV_APPS = [
     platforms: ["iPad", "iPhone"],
     categories: ["Games & Puzzles", "Sports & Timing"],
     pricing: "Free 7-day trial, then one-time purchase",
-    highlights: ["Two-hand pads", "Competition inspection", "Ao5 · Ao12", "Progress charts", "Family profiles", "Compete with friends"],
+    highlights: ["No subscription", "Two-hand pads", "Competition inspection", "Ao5 · Ao12", "Progress charts", "Family profiles", "Compete with friends"],
     links: {
       page: "cubetimer/",
       support: "cubetimer/support.html",
@@ -45,6 +54,10 @@ window.ENGELDEV_APPS = [
       "money. Siblings compete on the leaderboard, families vote on activities to unlock together, and " +
       "monthly calendars show every task, streak and milestone. Get it on the App Store for iPhone and " +
       "iPad, or use it in any browser, all on the same family account.",
+    eyebrow: "Family habits",
+    headline: "Turn daily tasks into a family adventure",
+    screenshots: ["assets/groupquest/todays-tasks.jpg", "assets/groupquest/history-calendar.jpg"],
+    priceNote: "Free 14-day trial, then $14.99 once. No subscription.",
     icon: "assets/groupquest-icon.png",
     screenshot: "assets/groupquest/todays-tasks.jpg",
     screenshotAlt: "Group Quest on a phone: today's tasks with points, a 29-day streak and a 1.5x multiplier",
@@ -53,7 +66,7 @@ window.ENGELDEV_APPS = [
     platforms: ["iPhone", "iPad", "Web"],
     categories: ["Family", "Productivity"],
     pricing: "Free 14-day trial, then $14.99 lifetime access",
-    highlights: ["Daily tasks", "Streak multipliers", "Points to allowance", "Family activities", "Leaderboard", "Monthly progress"],
+    highlights: ["No subscription", "Daily tasks", "Streak multipliers", "Points to allowance", "Family activities", "Leaderboard", "Monthly progress"],
     links: {
       appStore: "https://apps.apple.com/us/app/group-quest-family-habits/id6841237913",
       web: "https://groupquest.app/",
@@ -70,7 +83,15 @@ window.ENGELDEV_APPS = [
 // Ideas in progress, shown under "Coming next". Keep these short; move an entry into ENGELDEV_APPS when it ships.
 window.ENGELDEV_UPCOMING = [
   {
+    name: "Cube Timer for iPhone",
+    note: "The same two-hand timer, sized for your phone.",
+  },
+  {
+    name: "Repeating tasks in Group Quest",
+    note: "Chores on certain days, weekly or monthly.",
+  },
+  {
     name: "Your idea here",
-    note: "Have an app you wish existed? Send it to support@engeldev.com.",
+    note: "The next app could be the one you suggest.",
   },
 ];
