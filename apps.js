@@ -37,22 +37,23 @@ window.ENGELDEV_APPS = [
   {
     id: "groupquest",
     name: "Group Quest",
-    tagline: "Turn daily tasks into an adventure for the whole family. On the web today, iPhone and iPad coming soon.",
+    tagline: "Turn daily tasks into an adventure for the whole family. On iPhone, iPad and the web.",
     description:
       "Set daily tasks, and kids earn points, build streaks with multipliers and turn points into allowance " +
       "money. Siblings compete on the leaderboard, families vote on activities to unlock together, and " +
-      "monthly calendars show every task, streak and milestone. Use it today in any browser; a native " +
-      "iPhone and iPad app is coming soon.",
+      "monthly calendars show every task, streak and milestone. Get it on the App Store for iPhone and " +
+      "iPad, or use it in any browser, all on the same family account.",
     icon: "assets/groupquest-icon.png",
     screenshot: "assets/groupquest/todays-tasks.jpg",
     screenshotAlt: "Group Quest on a phone: today's tasks with points, a 29-day streak and a 1.5x multiplier",
     status: "available",
-    statusNote: "Available now on the web · iPhone and iPad coming soon",
-    platforms: ["Web"],
+    statusNote: "Available now on the App Store and the web",
+    platforms: ["iPhone", "iPad", "Web"],
     categories: ["Family", "Productivity"],
     pricing: "Free 14-day trial, then $14.99 lifetime access",
     highlights: ["Daily tasks", "Streak multipliers", "Points to allowance", "Family activities", "Leaderboard", "Monthly progress"],
     links: {
+      appStore: "https://apps.apple.com/us/app/group-quest-family-habits/id6841237913",
       web: "https://groupquest.app/",
       page: "groupquest/",
       support: "groupquest/support.html",
@@ -66,10 +67,6 @@ window.ENGELDEV_APPS = [
 
 // Ideas in progress, shown under "Coming next". Keep these short; move an entry into ENGELDEV_APPS when it ships.
 window.ENGELDEV_UPCOMING = [
-  {
-    name: "Group Quest for iPhone & iPad",
-    note: "Coming soon: the family habit tracker as a native app, with the same family account and daily reminders.",
-  },
   {
     name: "Your idea here",
     note: "Have an app you wish existed? Send it to support@engeldev.com.",
