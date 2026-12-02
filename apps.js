@@ -5,6 +5,8 @@
 // categories: shown as filter chips; reuse existing names where you can
 // links:      appStore / web / page / support / privacy; leave out what doesn't exist yet
 // featured:   true puts the app in the spotlight at the top (the first featured app wins)
+//
+// Every app gets a Share button (share.js). It shares links.page, or else appStore or web.
 
 window.ENGELDEV_APPS = [
   {

@@ -38,6 +38,20 @@
                      rel: link.external ? "noopener" : null, text: link.text });
   }
 
+  // A Share button for an app: its page on this site, or else its store or web link (see share.js).
+  var shareIcon = '<svg class="share-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  function shareButton(app, cls) {
+    var l = app.links || {};
+    var url = l.page || l.appStore || l.web;
+    if (!url) return null;
+    var b = el("button", { type: "button", class: cls + " share-button", "data-share": "",
+      "data-share-url": url, "data-share-title": app.name, "data-share-text": app.tagline,
+      "aria-label": "Share " + app.name });
+    b.innerHTML = shareIcon;
+    b.appendChild(el("span", { class: "share-label", text: "Share" }));
+    return b;
+  }
+
   function badges(app) {
     var row = el("div", { class: "badges" });
     row.appendChild(el("span", { class: "badge status-" + app.status, text: statusLabel[app.status] || app.status }));
@@ -61,7 +75,8 @@
       el("ul", { class: "highlights" }, ...(app.highlights || []).map(function (h) { return el("li", { text: h }); })),
       el("p", { class: "small", text: [app.pricing, app.statusNote].filter(Boolean).join(" · ") }),
       el("div", { class: "actions" }, link ? linkEl(link, "button primary") : null,
-        app.links && app.links.support ? linkEl({ href: app.links.support, text: "Support" }, "button") : null));
+        app.links && app.links.support ? linkEl({ href: app.links.support, text: "Support" }, "button") : null,
+        shareButton(app, "button")));
     host.appendChild(el("div", { class: "spotlight-card" }, text,
       app.screenshot ? el("img", { class: "shot", src: app.screenshot, alt: app.screenshotAlt || "", loading: "lazy" }) : null));
   }
@@ -115,7 +130,9 @@
       el("p", { class: "tagline", text: app.tagline }),
       badges(app),
       el("div", { class: "tags" }, ...(app.categories || []).map(function (c) { return el("span", { class: "tag", text: c }); })),
-      el("div", { class: "card-foot" }, link ? linkEl(link, "button small-button") : null, more));
+      el("div", { class: "card-foot" },
+        el("div", { class: "card-actions" }, link ? linkEl(link, "button small-button") : null, shareButton(app, "button small-button")),
+        more));
   }
 
   function renderGrid() {
