@@ -1,7 +1,7 @@
 /* Engel Dev: one stylesheet for the home page and the per-app pages (design "Concept B · Periwinkle").
    Pages link it as style.css?v=YYYYMMDD. Change that number in every page whenever this file (or a script)
    changes, so browsers never mix a new page with an old cached stylesheet.
-   Light and dark follow the system unless the visitor picks one with the ◐ button (stored as data-theme on <html>). */
+   Light and dark follow the system unless the visitor picks one with the theme button (stored as data-theme on <html>). */
 /* Plus Jakarta Sans, served from this site (no requests to Google). Variable font, weights 400–800. SIL OFL: assets/fonts/OFL.txt */
 @font-face {
   font-family: "Plus Jakarta Sans";
@@ -81,8 +81,10 @@ main h3 { font-size: 18px; margin-bottom: 4px; }
 nav { display: flex; align-items: center; gap: 26px; }
 nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 16px; white-space: nowrap; }
 nav a:hover { color: var(--text); }
-.theme-toggle { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 999px;
-                width: 40px; height: 40px; font-size: 18px; cursor: pointer; }
+.theme-toggle { display: inline-grid; place-items: center; flex: none; padding: 0; background: var(--surface); color: var(--text);
+                border: 1.5px solid var(--line); border-radius: 999px; width: 44px; height: 44px; cursor: pointer; }
+.theme-toggle:hover { border-color: var(--accent-bg); color: var(--accent); }
+.theme-toggle svg { width: 22px; height: 22px; display: block; }
 
 /* ---- Buttons and small parts ---- */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }

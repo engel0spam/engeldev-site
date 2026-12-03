@@ -23,7 +23,7 @@ window.ENGELDEV_APPS = [
       "family profiles, and Game Center leaderboards and challenges to compete with friends and family.",
     eyebrow: "Speedcubing",
     headline: "A two-hand timer that works like the real one",
-    screenshots: ["assets/cubetimer/progress-chart.jpg"],
+    screenshots: ["assets/cubetimer/armed-lift-to-start.jpg"],
     shotKind: "tablet",
     priceNote: "Free 7-day trial, then a one-time purchase. No subscription.",
     icon: "assets/cubetimer-icon.png",
