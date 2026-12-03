@@ -2,7 +2,23 @@
    Pages link it as style.css?v=YYYYMMDD. Change that number in every page whenever this file (or a script)
    changes, so browsers never mix a new page with an old cached stylesheet.
    Light and dark follow the system unless the visitor picks one with the ◐ button (stored as data-theme on <html>). */
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+/* Plus Jakarta Sans, served from this site (no requests to Google). Variable font, weights 400–800. SIL OFL: assets/fonts/OFL.txt */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("assets/fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
   --bg: #F7F7FF; --surface: #FFFFFF; --surface-2: #EEF0FF; --text: #161A2E; --muted: #4A4F66;
@@ -103,6 +119,16 @@ nav a:hover { color: var(--text); }
 .hero-art { margin: 52px auto 0; max-width: 1100px; border-radius: 32px 32px 0 0; overflow: hidden; border: 1px solid var(--line); border-bottom: 0;
             aspect-ratio: 1344 / 640; background: #F7F7FF; }
 .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; }
+/* Dark mode uses a recoloured copy of the illustration (same drawing, dark background) */
+.hero-art img.hero-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-art { background: var(--surface); }
+  :root:not([data-theme="light"]) .hero-art img.hero-light { display: none; }
+  :root:not([data-theme="light"]) .hero-art img.hero-dark { display: block; }
+}
+:root[data-theme="dark"] .hero-art { background: var(--surface); }
+:root[data-theme="dark"] .hero-art img.hero-light { display: none; }
+:root[data-theme="dark"] .hero-art img.hero-dark { display: block; }
 
 .promises { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 52px 0; margin: 0; list-style: none; text-align: center; }
 .promises li::before { content: "\2726"; display: block; color: var(--peach); font-size: 22px; line-height: 1; margin-bottom: 8px; }
