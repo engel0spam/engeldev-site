@@ -195,6 +195,9 @@ nav a:hover { color: var(--text); }
 .phone-shot { display: block; width: 100%; max-width: 300px; height: auto; justify-self: center; border-radius: 28px; border: 7px solid #1b1e22; box-shadow: var(--shadow); }
 
 .feature-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+/* Emoji icon on a peach tile with an indigo edge, above each feature card's title */
+.feature-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 17px; margin-bottom: 4px;
+                background: #FFEFE4; border: 3px solid var(--accent-bg); font-size: 26px; line-height: 1; }
 .feature-grid h3 { margin: 0; font-size: 19px; }
 .feature-grid p { margin: 0; color: var(--muted); }
 
