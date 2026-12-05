@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://engeldev.com/assets/home-hero.jpg">
 <meta name="theme-color" content="#F7F7FF">
 <link rel="icon" href="assets/engel-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261203d">
+<link rel="stylesheet" href="style.css?v=20261203e">
 <script>
   // Apply the saved theme before the page draws, so there's no flash.
   (function () { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; })();
@@ -34,14 +34,23 @@
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <h1 id="hero-title">Small apps that make family life easier.</h1>
-      <p class="lede">Thoughtful, ad-free apps for busy families, on iPhone, iPad and the web.</p>
-      <div class="actions">
-        <a class="button primary" href="#apps">Explore the apps</a>
-        <a class="button outline" href="https://apps.apple.com/us/app/group-quest-family-habits/id6841237913" target="_blank" rel="noopener">Download Group Quest</a>
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <a class="hero-tag" href="groupquest/"><span class="hero-tag-dot" aria-hidden="true"></span>Group Quest is out now<span aria-hidden="true">→</span></a>
+        <h1 id="hero-title">Small apps that make family life easier.</h1>
+        <p class="lede">Thoughtful, ad-free apps for busy families, on iPhone, iPad and the web.</p>
+        <div class="actions">
+          <a class="button primary" href="#apps">Explore the apps</a>
+          <a class="button outline" href="https://apps.apple.com/us/app/group-quest-family-habits/id6841237913" target="_blank" rel="noopener">Download Group Quest</a>
+        </div>
+        <p class="hero-note">No ads, ever. Built by a parent, for real families.</p>
       </div>
-      <div class="hero-art"><img class="hero-light" src="assets/home-hero.jpg" width="1344" height="768" alt="Illustration: a desk with a tablet showing a ticked-off task list, a phone, a puzzle cube, a mug and a plant"><img class="hero-dark" loading="lazy" src="assets/home-hero-dark.jpg" width="1344" height="768" alt="Illustration: a desk with a tablet showing a ticked-off task list, a phone, a puzzle cube, a mug and a plant"></div>
+      <div class="hero-visual">
+        <img class="hero-phone hero-phone-back" src="assets/groupquest/family-leaderboard.jpg" width="780" height="1688" alt="" loading="lazy">
+        <img class="hero-phone hero-phone-front" src="assets/groupquest/todays-tasks.jpg" width="780" height="1688" alt="Group Quest on iPhone: Emma's tasks for the day with points, a 23-day streak and a 1.5x multiplier">
+        <span class="hero-chip hero-chip-streak" aria-hidden="true"><span>🔥</span>23-day streak</span>
+        <span class="hero-chip hero-chip-points" aria-hidden="true"><span class="hero-chip-check">✓</span>Make your bed <b>+10 pts</b></span>
+      </div>
     </div>
   </section>
 
@@ -105,9 +114,9 @@
   <div class="wrap"><p class="small legal">© 2026 Rudi Engel. Apple, the Apple logo, iPad and iPhone are trademarks of Apple Inc. Cube Timer is not affiliated with or endorsed by the World Cube Association.</p></div>
 </footer>
 
-<script src="apps.js?v=20261203d"></script>
-<script src="site.js?v=20261203d"></script>
-<script src="share.js?v=20261203d"></script>
-<script src="theme.js?v=20261203d"></script>
+<script src="apps.js?v=20261203e"></script>
+<script src="site.js?v=20261203e"></script>
+<script src="share.js?v=20261203e"></script>
+<script src="theme.js?v=20261203e"></script>
 </body>
 </html>
