@@ -17,11 +17,12 @@ window.ENGELDEV_APPS = [
   {
     id: "cubetimer",
     name: "Cube Timer",
-    tagline: "A two-hand speedcubing timer for iPad, with iPhone coming soon. Lift to start, put your hands down to stop.",
+    tagline: "A two-hand speedcubing timer for iPhone and iPad, for every WCA puzzle. Lift to start, put your hands down to stop.",
     description:
       "Works like a competition timer: rest both hands on the pads, lift to start, put them down to stop. " +
       "Inspection with +2 and DNF, Ao5 and Ao12 that follow competition rules, progress charts, " +
-      "family profiles, and Game Center leaderboards and challenges to compete with friends and family.",
+      "every WCA puzzle from 2×2 to 7×7 and Megaminx, family profiles, iCloud sync, and Game Center leaderboards " +
+      "and challenges to compete with friends and family.",
     eyebrow: "Speedcubing",
     headline: "A two-hand timer that works like the real one",
     screenshots: ["assets/cubetimer/armed-lift-to-start.jpg"],
@@ -31,11 +32,11 @@ window.ENGELDEV_APPS = [
     screenshot: "assets/cubetimer/armed-lift-to-start.jpg",
     screenshotAlt: "Cube Timer on iPad with both hand pads green and the message Lift both hands to start",
     status: "available",
-    statusNote: "Available now on the App Store for iPad",
-    platforms: ["iPad"],
+    statusNote: "Available now on the App Store for iPhone and iPad",
+    platforms: ["iPhone", "iPad"],
     categories: ["Games & Puzzles", "Sports & Timing"],
     pricing: "Free 7-day trial, then one-time purchase",
-    highlights: ["No subscription", "Two-hand pads", "Competition inspection", "Ao5 · Ao12", "Progress charts", "Family profiles", "Compete with friends"],
+    highlights: ["No subscription", "Two-hand pads", "Every WCA puzzle", "Competition inspection", "Ao5 · Ao12", "Progress charts", "iCloud sync", "Family profiles", "Compete with friends"],
     links: {
       page: "cubetimer/",
       support: "cubetimer/support.html",
