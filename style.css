@@ -170,7 +170,7 @@ nav a:hover { color: var(--text); }
 .app-card .price-note { font-size: 15px; margin: 16px 0 0; }
 .status-pill { display: inline-block; font-size: 14px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--wash-2); color: var(--warn); }
 .app-shots { display: flex; justify-content: center; gap: 16px; }
-.app-shots .shot { width: 44%; }
+.app-shots .shot { width: 44%; border: 0; border-radius: 0; box-shadow: none; } /* wrapper only: the frame is on the img */
 .app-shots .shot img { display: block; width: 100%; height: auto; border-radius: 26px; border: 7px solid #1b1e22; box-shadow: var(--shadow); }
 .app-shots .shot + .shot { transform: translateY(34px); }
 .app-shots.tablet .shot { width: 100%; }
