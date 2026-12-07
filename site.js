@@ -70,7 +70,12 @@
       buttons,
       app.priceNote || app.pricing ? el("p", { class: "price-note small", text: app.priceNote || app.pricing }) : null);
     var pics = el("div", { class: "app-shots" + (app.shotKind === "tablet" ? " tablet" : ""), "aria-hidden": "true" },
-      ...shots.slice(0, 2).map(function (src) { return el("img", { src: src, alt: "", loading: "lazy" }); }));
+      ...shots.slice(0, 2).map(function (src, i) {
+        var light = (app.screenshotsLight || [])[i];
+        return el("span", { class: "shot" },
+          el("img", { class: light ? "shot-dark" : null, src: src, alt: "", loading: "lazy" }),
+          light ? el("img", { class: "shot-light", src: light, alt: "", loading: "lazy" }) : null);
+      }));
     return el("article", { class: "app-card" + (index % 2 ? " reverse" : ""), "aria-label": app.name }, text, pics);
   }
 
