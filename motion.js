@@ -1,9 +1,12 @@
-// Engel Dev motion concepts (preview only). Turns concepts on with classes on <html>; see motion.css.
+// Engel Dev motion: four layers (A quiet touch, B settle in, C living hero, D scroll story). Turns concepts on with classes on <html>; see motion.css.
 // Nothing moves for visitors who ask their device for reduced motion, unless the preview forces it.
 (function () {
   "use strict";
   var root = document.documentElement;
   var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  var forced = false;
+  // Respect the setting if it changes while the page is open
+  if (reduced.addEventListener) reduced.addEventListener("change", function () { if (!forced) root.classList.toggle("m-ok", !reduced.matches); });
   var active = {};
   var timers = [];
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
@@ -28,8 +31,12 @@
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
   }, { rootMargin: "0px 0px -8% 0px", threshold: .12 }) : null;
   function markReveals() {
-    $$(".section-title, .app-card, .cta-band, .about-inner > div").forEach(function (el) { el.setAttribute("data-reveal", ""); });
-    $$(".why li").forEach(function (el, i) { el.setAttribute("data-reveal", ""); el.style.setProperty("--d", (i % 3) * 0.08 + "s"); });
+    $$(".section-title, .app-card, .cta-band, .about-inner > div, .split-inner, .gc, .faq").forEach(function (el) { el.setAttribute("data-reveal", ""); });
+    // Items in a grid come in one after another
+    $$(".why li, .feature-grid > *, .steps > *, .price-cards > *").forEach(function (el) {
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.setAttribute("data-reveal", ""); el.style.setProperty("--d", (i % 3) * 0.08 + "s");
+    });
     $$("[data-reveal]").forEach(function (el) { el.classList.remove("is-in"); if (io) io.observe(el); else el.classList.add("is-in"); });
   }
   function unmarkReveals() { $$("[data-reveal]").forEach(function (el) { if (io) io.unobserve(el); el.removeAttribute("data-reveal"); el.classList.remove("is-in"); }); }
@@ -112,19 +119,19 @@
   if (why) why.addEventListener("pointerleave", function () { why.style.removeProperty("--mx"); why.style.removeProperty("--my"); });
 
   // ---- Switching concepts on and off
-  function apply(list, force) {
+  function apply(list, force, initial) {
     clearTimers(); resetHero(); unmarkReveals();
     active = {}; (list || []).forEach(function (k) { active[k] = true; });
     ["a", "b", "c", "d"].forEach(function (k) { root.classList.toggle("m-" + k, !!active[k]); });
-    root.classList.toggle("m-ok", !!force || !reduced.matches);
+    forced = !!force; root.classList.toggle("m-ok", forced || !reduced.matches);
     if (active.b) markReveals();
     if (active.c) startHero();
     if (active.d) { if (!bar) { bar = document.createElement("div"); bar.className = "m-progress"; bar.setAttribute("aria-hidden", "true"); document.body.appendChild(bar); } onScroll(); }
     else { if (bar) { bar.remove(); bar = null; } ["--p"].forEach(function (v) { root.style.removeProperty(v); }); if (hero) hero.style.removeProperty("--hp"); }
     // Restart CSS load animations (hero text, chips)
-    var h = $(".hero-inner"); if (h) { h.style.display = "none"; void h.offsetWidth; h.style.display = ""; }
+    var h = $(".hero-inner"); if (h && !initial) { h.style.display = "none"; void h.offsetWidth; h.style.display = ""; }
   }
   window.EngelMotion = { apply: apply, reducedMotion: reduced.matches };
   var preset = root.getAttribute("data-motion");
-  if (preset) apply(preset.split(/[\s,]+/));
+  if (preset) apply(preset.split(/[\s,]+/), false, true);
 })();

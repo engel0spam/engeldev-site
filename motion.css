@@ -1,4 +1,4 @@
-/* Engel Dev motion concepts (preview only, not linked from the live pages yet).
+/* Engel Dev motion. Every page turns on all four layers with data-motion="a b c d" on <html>.
    motion.js puts "m-ok" on <html> when the visitor hasn't asked for reduced motion, plus one class per concept:
    m-a Quiet touch · m-b Settle in · m-c Living hero · m-d Scroll story. Every rule here sits under .m-ok. */
 :root { --ease-out: cubic-bezier(.2,.7,.2,1); --ease-spring: cubic-bezier(.34,1.4,.5,1); }
@@ -55,12 +55,6 @@
 .m-ok.m-b .app-card[data-reveal].is-in .app-shots img + img { transform: translateY(34px); }
 
 /* ============ C · Living hero: the hero acts out Group Quest; the rest of the page stays still ============ */
-.m-ok.m-c .hero-visual { --px: 0; --py: 0; }
-.m-ok.m-c .hero-phone-front { translate: calc(var(--px) * -10px) calc(var(--py) * -8px); }
-.m-ok.m-c .hero-phone-back { translate: calc(var(--px) * -4px) calc(var(--py) * -3px); }
-.m-ok.m-c .hero-chip { translate: calc(var(--px) * -18px) calc(var(--py) * -14px); }
-.m-ok.m-c .hero-phone, .m-ok.m-c .hero-chip { transition: translate .6s var(--ease-out); }
-.m-ok.m-c .hero-phone-front img, .m-ok.m-c .hero-visual { will-change: auto; }
 .m-ok.m-c .hero-chip-streak { animation: m-float 6s ease-in-out infinite; }
 .m-ok.m-c .hero-chip-points { animation: m-float 7s ease-in-out -2s infinite; }
 @keyframes m-float { 50% { transform: translateY(-6px); } }
@@ -82,10 +76,7 @@
 .m-ok.m-d .m-progress { position: fixed; left: 0; top: 0; height: 2px; width: 100%; z-index: 6; background: var(--accent-bg);
   transform-origin: left; transform: scaleX(var(--p, 0)); }
 .m-ok.m-d .hero-text { opacity: calc(1 - var(--hp, 0) * 1.1); transform: translateY(calc(var(--hp, 0) * 40px)); }
-.m-ok.m-d .hero-phone-front { translate: 0 calc(var(--hp, 0) * -90px); }
-.m-ok.m-d .hero-phone-back { translate: 0 calc(var(--hp, 0) * -20px); rotate: calc(var(--hp, 0) * -4deg); }
-.m-ok.m-d .hero-chip-streak { translate: calc(var(--hp, 0) * -40px) calc(var(--hp, 0) * -140px); }
-.m-ok.m-d .hero-chip-points { translate: calc(var(--hp, 0) * 30px) calc(var(--hp, 0) * -60px); }
+.m-ok.m-d .hero-phone-back { rotate: calc(var(--hp, 0) * -4deg); }
 .m-ok.m-d .hero::before { background-position: center calc(var(--hp, 0) * 56px); }
 .m-ok.m-d .app-shots img { translate: 0 calc(var(--sp, 0) * -30px); }
 .m-ok.m-d .app-shots img + img { translate: 0 calc(var(--sp, 0) * 30px); }
@@ -95,3 +86,22 @@
 .m-ok.m-d .cta-band::before { transform: rotate(calc(var(--sp, 0) * 60deg)) scale(calc(.9 + var(--sp, 0) * .25)); }
 .m-ok.m-d .cta-band::after { content: ""; position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 40px solid #fff; opacity: .05;
   left: -120px; bottom: -180px; transform: translateY(calc(var(--sp, 0) * -60px)); }
+
+/* ============ C and D share the hero: cursor drift (C: --px/--py) and scroll drift (D: --hp) add up ============ */
+.m-ok.m-c .hero-phone-front, .m-ok.m-d .hero-phone-front { translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -8px + var(--hp, 0) * -90px); }
+.m-ok.m-c .hero-phone-back, .m-ok.m-d .hero-phone-back { translate: calc(var(--px, 0) * -4px) calc(var(--py, 0) * -3px + var(--hp, 0) * -20px); }
+.m-ok.m-c .hero-chip-streak, .m-ok.m-d .hero-chip-streak { translate: calc(var(--px, 0) * -18px + var(--hp, 0) * -40px) calc(var(--py, 0) * -14px + var(--hp, 0) * -140px); }
+.m-ok.m-c .hero-chip-points, .m-ok.m-d .hero-chip-points { translate: calc(var(--px, 0) * -18px + var(--hp, 0) * 30px) calc(var(--py, 0) * -14px + var(--hp, 0) * -60px); }
+.m-ok.m-c:not(.m-d) .hero-phone, .m-ok.m-c:not(.m-d) .hero-chip { transition: translate .6s var(--ease-out); }
+
+/* ============ B and C both animate the chips: pop in first, then float ============ */
+.m-ok.m-b.m-c .hero-chip-streak { animation: m-pop .6s var(--ease-spring) .55s both, m-float 6s ease-in-out 1.2s infinite; }
+.m-ok.m-b.m-c .hero-chip-points { animation: m-pop .6s var(--ease-spring) .7s both, m-float 7s ease-in-out 1.4s infinite; }
+
+/* ============ A and B both move app screenshots: keep A's hover once B has revealed the card ============ */
+.m-ok.m-a.m-b .app-card[data-reveal].is-in:hover .app-shots img:first-child { transform: translateY(-6px); }
+.m-ok.m-a.m-b .app-card[data-reveal].is-in:hover .app-shots img + img { transform: translateY(26px); }
+
+/* ============ A on the app pages: feature cards respond on hover ============ */
+.m-ok.m-a .card { transition: border-color .3s, transform .3s var(--ease-out); }
+.m-ok.m-a .card:hover { border-color: color-mix(in srgb, var(--accent-bg) 35%, var(--line)); transform: translateY(-2px); }
