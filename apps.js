@@ -7,6 +7,7 @@
 // featured:   used to break ties in the order (available apps come first, then featured ones)
 // eyebrow, headline: the small label and big title on the app's card on the home page
 // screenshots: one or two images for that card; shotKind "tablet" shows a single wide iPad screenshot
+// screenshotsLight: optional light-mode versions of the same screenshots, shown when the site is in light mode
 // priceNote:  the line under the card's buttons. Say "No subscription" here for apps that have none:
 //             the rest of the site deliberately doesn't promise that, so future apps can have one.
 //
@@ -57,6 +58,7 @@ window.ENGELDEV_APPS = [
     eyebrow: "Family habits",
     headline: "Turn daily tasks into a family adventure",
     screenshots: ["assets/groupquest/todays-tasks.jpg", "assets/groupquest/history-calendar.jpg"],
+    screenshotsLight: ["assets/groupquest/todays-tasks-light.jpg", "assets/groupquest/history-calendar-light.jpg"],
     priceNote: "Free 14-day trial, then $14.99 once. No subscription.",
     icon: "assets/groupquest-icon.png",
     screenshot: "assets/groupquest/todays-tasks.jpg",

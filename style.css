@@ -170,9 +170,20 @@ nav a:hover { color: var(--text); }
 .app-card .price-note { font-size: 15px; margin: 16px 0 0; }
 .status-pill { display: inline-block; font-size: 14px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--wash-2); color: var(--warn); }
 .app-shots { display: flex; justify-content: center; gap: 16px; }
-.app-shots img { width: 44%; border-radius: 26px; border: 7px solid #1b1e22; box-shadow: var(--shadow); }
-.app-shots img + img { transform: translateY(34px); }
-.app-shots.tablet img { width: 100%; border-radius: 20px; border-width: 9px; }
+.app-shots .shot { width: 44%; }
+.app-shots .shot img { display: block; width: 100%; height: auto; border-radius: 26px; border: 7px solid #1b1e22; box-shadow: var(--shadow); }
+.app-shots .shot + .shot { transform: translateY(34px); }
+.app-shots.tablet .shot { width: 100%; }
+.app-shots.tablet .shot img { border-radius: 20px; border-width: 9px; }
+
+/* App screenshots with a light twin: light mode shows the light one, dark mode the dark one */
+img.shot-dark { display: none !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) img.shot-dark { display: block !important; }
+  :root:not([data-theme="light"]) img.shot-light { display: none !important; }
+}
+:root[data-theme="dark"] img.shot-dark { display: block !important; }
+:root[data-theme="dark"] img.shot-light { display: none !important; }
 
 /* ---- Home: why, coming next, about ---- */
 .section-title { text-align: center; margin: 72px auto 32px; max-width: 30em; }
@@ -304,7 +315,7 @@ nav a:hover { color: var(--text); }
   #apps { padding-top: 32px; }
   .why { grid-template-columns: 1fr; }
   .why li { padding: 22px; }
-  .app-shots img { width: 47%; }
+  .app-shots .shot { width: 47%; }
   .brand img { height: 38px; }
   .footer-inner { grid-template-columns: 1fr; }
 }
