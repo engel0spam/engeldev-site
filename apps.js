@@ -86,10 +86,6 @@ window.ENGELDEV_APPS = [
 // Ideas in progress, shown under "Coming next". Keep these short; move an entry into ENGELDEV_APPS when it ships.
 window.ENGELDEV_UPCOMING = [
   {
-    name: "Cube Timer for iPhone",
-    note: "The same two-hand timer, sized for your phone.",
-  },
-  {
     name: "Repeating tasks in Group Quest",
     note: "Chores on certain days, weekly or monthly.",
   },
