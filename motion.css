@@ -82,7 +82,6 @@
 .m-ok.m-d .app-shots .shot + .shot { translate: 0 calc(var(--sp, 0) * 30px); }
 .m-ok.m-d .why { background: radial-gradient(320px circle at var(--mx, -999px) var(--my, -999px), var(--accent-bg), var(--line) 70%); }
 .m-ok.m-d .why li { position: relative; }
-.m-ok.m-d .why::after { content: none; }
 .m-ok.m-d .cta-band::before { transform: rotate(calc(var(--sp, 0) * 60deg)) scale(calc(.9 + var(--sp, 0) * .25)); }
 .m-ok.m-d .cta-band::after { content: ""; position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 40px solid #fff; opacity: .05;
   left: -120px; bottom: -180px; transform: translateY(calc(var(--sp, 0) * -60px)); }
