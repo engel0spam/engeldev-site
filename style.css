@@ -98,20 +98,14 @@ nav a:hover { color: var(--text); }
 .share-button { gap: 8px; }
 .share-icon { flex: none; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.button.is-static { cursor: default; }
 .eyebrow { font-size: 16px; font-weight: 700; color: var(--accent); margin: 0 0 10px; }
 .accent { color: var(--accent); }
 .lede { font-size: 19px; color: var(--muted); max-width: 60ch; margin: 0 auto 28px; }
 .icon { border-radius: 22%; box-shadow: 0 1px 3px rgba(0,0,0,.15); background: var(--surface-2); }
 .app-title { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
-.app-title h3 { margin: 0; font-size: 20px; }
 .app-title p { margin: 0; }
 .highlights { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 16px 0; }
 .highlights li { padding: 6px 12px; border-radius: 999px; background: var(--wash); color: var(--accent); font-size: 14px; font-weight: 600; }
-.badges { display: flex; flex-wrap: wrap; gap: 6px; }
-.badge { font-size: 13px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-.badge.status-available { background: var(--wash); color: var(--accent); border-color: transparent; }
-.badge.status-beta, .badge.status-coming-soon { background: var(--wash-2); color: var(--warn); border-color: transparent; }
 .shot { width: 100%; border-radius: 20px; border: 8px solid #1b1e22; box-shadow: var(--shadow); }
 
 /* ---- Home: hero ----
