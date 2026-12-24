@@ -211,7 +211,7 @@ img.shot-dark { display: none !important; }
 .upcoming h3 { margin: 0; font-size: 17px; }
 .upcoming p { margin: 0; color: #E3E6FF; font-size: 15px; }
 .about { padding: 64px 0 8px; }
-.about-inner > div { max-width: 760px; }
+.about-inner > div { max-width: 34em; } /* about 75 characters a line */
 .about h2 { font-size: var(--fs-2); font-weight: 700; margin: 0 0 8px; }
 
 /* ---- Footer ---- */
@@ -269,6 +269,12 @@ img.shot-dark { display: none !important; }
 .checks li { padding-left: 28px; position: relative; margin: 8px 0; }
 .checks li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
 
+/* Plain titled points with no card around them; "cols" sets them side by side */
+.plain-list { margin: 20px 0 0; display: grid; gap: 20px; }
+.plain-list dt { font-size: var(--fs-3); font-weight: 700; letter-spacing: -.01em; margin: 0 0 4px; }
+.plain-list dd { margin: 0; color: var(--muted); max-width: 34em; }
+.plain-list.cols { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
+
 .gc { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
 .gc > * { min-width: 0; }
 .gc p { color: var(--muted); }
@@ -281,12 +287,12 @@ img.shot-dark { display: none !important; }
 .price p { margin: 0; }
 .featured-price { border: 2px solid var(--accent-bg); }
 
-.faq > * { max-width: 820px; }
+.faq > * { max-width: 37em; }
 .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 20px; margin: 10px 0; }
 .faq summary { cursor: pointer; font-weight: 700; }
 .faq details p { margin: 10px 0 0; color: var(--muted); }
 
-.page main { max-width: 760px; padding: 40px 24px 64px; }
+.page main { max-width: calc(34em + 48px); padding: 40px 24px 64px; }
 .contact-card { margin: 8px 0 24px; }
 .contact-card p { margin: 0; }
 
@@ -299,6 +305,7 @@ img.shot-dark { display: none !important; }
   .split.reverse .split-inner > img { order: 0; }
   .steps, .feature-grid { grid-template-columns: 1fr; }
   .price-cards { grid-template-columns: 1fr; }
+  .plain-list.cols { grid-template-columns: 1fr; gap: 20px; }
   nav { gap: 16px; }
   nav a:nth-child(3) { display: none; }
 }
@@ -317,8 +324,11 @@ img.shot-dark { display: none !important; }
   .why li { padding: 22px; }
   .app-shots .shot { width: 47%; }
   .brand img { height: 38px; }
+  .brand { flex: none; }
   .footer-inner { grid-template-columns: 1fr; }
 }
 /* The hero stacks earlier than the rest, so the two phones never get squeezed */
 @media (max-width: 1040px) { .hero-inner { grid-template-columns: 1fr; gap: 36px; } .hero-visual { width: 100%; max-width: 520px; margin: 0 auto; } }
 @media (min-width: 861px) and (max-width: 1040px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
+/* Narrow phones: the header button drops the app name so the logo keeps its size */
+@media (max-width: 420px) { .header-cta .cta-app { display: none; } }

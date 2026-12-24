@@ -24,7 +24,7 @@
 
   function linkEl(link, cls) {
     return el("a", { href: link.href, class: cls, target: link.external ? "_blank" : null,
-                     rel: link.external ? "noopener" : null, text: link.text });
+                     rel: link.external ? "noopener" : null, "aria-label": link.label, text: link.text });
   }
 
   // A Share button for an app: its page on this site, or else its store or web link (see share.js).
@@ -54,7 +54,7 @@
     var l = app.links || {};
     var shots = app.screenshots || (app.screenshot ? [app.screenshot] : []);
     var buttons = el("div", { class: "card-actions" },
-      l.appStore ? linkEl({ href: l.appStore, text: "App Store", external: true }, "button primary small-button") : null,
+      l.appStore ? linkEl({ href: l.appStore, text: "Download", external: true, label: "Download " + app.name + " on the App Store" }, "button primary small-button") : null,
       !l.appStore && l.web ? linkEl({ href: l.web, text: "Open " + app.name, external: true }, "button primary small-button") : null,
       l.page ? linkEl({ href: l.page, text: "Learn more" }, "button small-button") : null,
       shareButton(app, "button small-button"));
